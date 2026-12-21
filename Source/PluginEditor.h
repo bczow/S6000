@@ -61,7 +61,7 @@ public:
     std::unique_ptr<s6k::ui::PanelButton> cursorL, cursorR, windowKey, undoKey, exitKey, enterKey, markKey, jumpKey;
     std::array<std::unique_ptr<s6k::ui::PanelButton>, 3> userKeys;
     s6k::ui::DataWheel dataWheel;
-    juce::Slider mainVolume, phonesLevel;
+    juce::Slider mainVolume;
     s6k::ui::PowerButton power;
     juce::Label credit;
     juce::HyperlinkButton webLink { "github.com/jomd7777/S6000", juce::URL ("https://github.com/jomd7777/S6000") };
@@ -70,7 +70,7 @@ public:
 private:
     S6000AudioProcessor& proc;
     s6k::ui::KnobLookAndFeel knobLnf;
-    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> volAttach, phonesAttach;
+    std::unique_ptr<juce::AudioProcessorValueTreeState::SliderAttachment> volAttach;
 };
 
 //==============================================================================
