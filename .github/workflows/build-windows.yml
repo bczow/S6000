@@ -15,7 +15,7 @@ jobs:
       - name: Checkout S6000
         uses: actions/checkout@v4
 
-      - name: Checkout JUCE 8
+      - name: Checkout JUCE
         uses: actions/checkout@v4
         with:
           repository: juce-framework/JUCE
@@ -24,9 +24,7 @@ jobs:
           submodules: recursive
 
       - name: Configure CMake
-        run: >
-          cmake -B build -A x64
-          -DJUCE_DIR="${{ github.workspace }}/JUCE"
+        run: cmake -B build -A x64 -DJUCE_DIR="${{ github.workspace }}/JUCE"
 
       - name: Build VST3
         run: cmake --build build --config Release --parallel
@@ -36,3 +34,4 @@ jobs:
         with:
           name: S6000-Windows-x64-VST3
           path: build/S6000_artefacts/Release/VST3/
+          if-no-files-found: error
