@@ -244,7 +244,7 @@ void PowerButton::paintButton (juce::Graphics& g, bool over, bool down)
         g.fillEllipse (juce::Rectangle<float> (12, 12).withCentre ({ r.getX() + 10.0f, r.getCentreY() }));
     }
     g.setColour (juce::Colour (0xffd8d2c2));
-    g.setFont (fonts::panel (9.0f, true));
+    g.setFont (fonts::panel (10.0f, true));
     g.drawText (on ? "I  ON" : "O  OFF", r.withTrimmedLeft (18.0f), juce::Justification::centred);
 }
 
@@ -314,7 +314,7 @@ void ChassisBackground::paint (juce::Graphics& g)
 
     // F1..F16 legends on the chassis, outside the soft keys
     g.setColour (colours::label);
-    g.setFont (fonts::panel (8.5f, true));
+    g.setFont (fonts::panel (12.0f, true));
     for (int i = 0; i < 16; ++i)
     {
         const auto kc = softKeyCentre (i);
@@ -339,11 +339,11 @@ void ChassisBackground::paint (juce::Graphics& g)
     }
 
     // DATA / CONTRAST / CURSOR
-    drawPanelLabel (g, "DATA", { dataWheel.x - 74, dataWheel.y - 44 }, 9.0f, colours::akaiRed.darker (0.2f));
-    drawPanelLabel (g, "CONTRAST", { 985, 74 }, 8.0f);
-    g.setColour (juce::Colour (0xff2b2a27));
-    g.fillRoundedRectangle (978.0f, 40.0f, 14.0f, 8.0f, 3.0f);
-    drawPanelLabel (g, juce::String (juce::CharPointer_UTF8 ("\xe2\x97\x80  CURSOR  \xe2\x96\xb6")), { (cursorLeft.x + cursorRight.x) / 2, cursorLeft.y - 20 }, 9.0f);
+    drawPanelLabel (g, "DATA", { dataWheel.x - 74, dataWheel.y - 44 }, 12.0f, colours::akaiRed.darker (0.2f));
+    //drawPanelLabel (g, "CONTRAST", { 985, 74 }, 8.0f);
+    //g.setColour (juce::Colour (0xff2b2a27));
+    //g.fillRoundedRectangle (978.0f, 40.0f, 14.0f, 8.0f, 3.0f);
+    drawPanelLabel (g, juce::String (juce::CharPointer_UTF8 ("\xe2\x97\x80  CURSOR  \xe2\x96\xb6")), { (cursorLeft.x + cursorRight.x) / 2, cursorLeft.y - 20 }, 12.0f);
 
     // keypad
     g.setColour (colours::keypadBg);
@@ -355,26 +355,26 @@ void ChassisBackground::paint (juce::Graphics& g)
         for (int c = 0; c < 3; ++c)
         {
             const auto p = keypadKey (r, c);
-            drawPanelLabel (g, keyLabels[r][c], { p.x, p.y - 15 }, 8.5f);
+            drawPanelLabel (g, keyLabels[r][c], { p.x, p.y - 15 }, 12.0f);
         }
     static const char* sideLabels[] = { "WINDOW", "UNDO", "EXIT", "ENT/PLAY" };
     for (int r = 0; r < 4; ++r)
     {
         const auto p = sideKey (r);
-        drawPanelLabel (g, sideLabels[r], { p.x, p.y - 15 }, 8.0f);
+        drawPanelLabel (g, sideLabels[r], { p.x, p.y - 15 }, 11.5f);
     }
 
     // user keys
     g.setColour (juce::Colour (0xff6e6b64));
     g.fillRect (786.0f, 362.0f, 140.0f, 9.0f);
     g.setColour (juce::Colour (0xffe8e2d2));
-    g.setFont (fonts::panel (7.5f, true));
+    g.setFont (fonts::panel (8.5f, true));
     g.drawText ("USER KEYS", 786, 362, 140, 9, juce::Justification::centred);
     static const char* uk[] = { "1", "2", "3", "MARK", "JUMP" };
     for (int i = 0; i < 5; ++i)
     {
         const auto p = userKey (i);
-        drawPanelLabel (g, uk[i], { p.x, p.y - 15 }, 8.0f);
+        drawPanelLabel (g, uk[i], { p.x, p.y - 15 }, 11.5f);
     }
 
     // mode strip
@@ -387,40 +387,40 @@ void ChassisBackground::paint (juce::Graphics& g)
     for (int i = 0; i < 8; ++i)
     {
         const auto p = modeKey (i);
-        drawPanelLabel (g, modes[i], { p.x, p.y - 21 }, 8.0f, juce::Colour (0xffe9e4d8));
+        drawPanelLabel (g, modes[i], { p.x, p.y - 21 }, 11.5f, juce::Colour (0xffe9e4d8));
     }
     {
         const int x1 = modeKey (2).x - 22, x2 = modeKey (3).x + 22, y = modeStrip.getY() + 11;
         g.setColour (juce::Colour (0xffe9e4d8));
         g.drawLine ((float) x1, (float) y, (float) x1 + 24.0f, (float) y, 1.0f);
         g.drawLine ((float) x2 - 24.0f, (float) y, (float) x2, (float) y, 1.0f);
-        g.setFont (fonts::panel (8.0f, true));
+        g.setFont (fonts::panel (9.0f, true));
         g.drawText ("EDIT", x1, y - 6, x2 - x1, 12, juce::Justification::centred);
     }
 
     // ASCII KEYBOARD
-    drawPanelLabel (g, "ASCII\nKEYBOARD", { 92, 498 }, 8.0f);
+    //drawPanelLabel (g, "ASCII\nKEYBOARD", { 92, 498 }, 8.0f);
 
     // AKAI professional
-    g.setColour (colours::akaiRed);
-    g.setFont (juce::Font (juce::FontOptions ("Times New Roman", 38.0f, juce::Font::bold)));
-    g.drawText ("AKAI", 786, 500, 120, 44, juce::Justification::centredLeft);
-    g.setFont (juce::Font (juce::FontOptions ("Times New Roman", 19.0f, juce::Font::italic)));
-    g.drawText ("professional", 896, 512, 140, 30, juce::Justification::centredLeft);
+    //g.setColour (colours::akaiRed);
+    //g.setFont (juce::Font (juce::FontOptions ("Times New Roman", 38.0f, juce::Font::bold)));
+    //g.drawText ("AKAI", 786, 500, 120, 44, juce::Justification::centredLeft);
+    //g.setFont (juce::Font (juce::FontOptions ("Times New Roman", 19.0f, juce::Font::italic)));
+    //g.drawText ("professional", 896, 512, 140, 30, juce::Justification::centredLeft);
 
     // right column
-    drawPanelLabel (g, "MAIN VOLUME", { mainVolume.x, mainVolume.y - 56 }, 9.0f);
-    drawPanelLabel (g, "MIN", { mainVolume.x - 30, mainVolume.y + 44 }, 7.0f);
-    drawPanelLabel (g, "MAX", { mainVolume.x + 30, mainVolume.y + 44 }, 7.0f);
-    drawPanelLabel (g, "PHONES LEVEL", { phonesLevel.x, phonesLevel.y - 40 }, 9.0f);
-    drawPanelLabel (g, "MIN", { phonesLevel.x - 24, phonesLevel.y + 30 }, 7.0f);
-    drawPanelLabel (g, "MAX", { phonesLevel.x + 24, phonesLevel.y + 30 }, 7.0f);
-    drawPanelLabel (g, "PHONES", { phonesJack.x, phonesJack.y - 30 }, 9.0f);
-    drawPanelLabel (g, "L/MONO IN", { leftInJack.x, leftInJack.y - 30 }, 9.0f);
-    drawPanelLabel (g, "RIGHT IN", { rightInJack.x, rightInJack.y - 30 }, 9.0f);
-    drawJack (g, phonesJack, 12.0f);
-    drawJack (g, leftInJack, 12.0f);
-    drawJack (g, rightInJack, 12.0f);
+    drawPanelLabel (g, "MAIN VOLUME", { mainVolume.x, mainVolume.y - 56 }, 12.0f);
+    drawPanelLabel (g, "MIN", { mainVolume.x - 30, mainVolume.y + 44 }, 10.0f);
+    drawPanelLabel (g, "MAX", { mainVolume.x + 30, mainVolume.y + 44 }, 10.0f);
+    //drawPanelLabel (g, "PHONES LEVEL", { phonesLevel.x, phonesLevel.y - 40 }, 9.0f);
+    //drawPanelLabel (g, "MIN", { phonesLevel.x - 24, phonesLevel.y + 30 }, 7.0f);
+    //drawPanelLabel (g, "MAX", { phonesLevel.x + 24, phonesLevel.y + 30 }, 7.0f);
+    //drawPanelLabel (g, "PHONES", { phonesJack.x, phonesJack.y - 30 }, 9.0f);
+    //drawPanelLabel (g, "L/MONO IN", { leftInJack.x, leftInJack.y - 30 }, 9.0f);
+    //drawPanelLabel (g, "RIGHT IN", { rightInJack.x, rightInJack.y - 30 }, 9.0f);
+    //drawJack (g, phonesJack, 12.0f);
+    //drawJack (g, leftInJack, 12.0f);
+    //drawJack (g, rightInJack, 12.0f);
 
     // bottom strip
     const auto bs = bottomStrip.toFloat();
@@ -430,7 +430,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     g.setColour (colours::chassisDark.darker (0.3f));
     g.drawLine (0, bs.getY(), full.getRight(), bs.getY(), 1.0f);
     g.setColour (colours::label);
-    g.setFont (fonts::panel (9.0f, true));
+    g.setFont (fonts::panel (12.0f, true));
     g.drawText ("POWER", powerButton.getRight() + 8, powerButton.getY(), 60, powerButton.getHeight(), juce::Justification::centredLeft);
 }
 
