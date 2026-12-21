@@ -293,17 +293,26 @@ void S6000AudioProcessorEditor::wireControls()
         for (float z : zoomSteps)
             if (z > zoom + 0.01f) { setZoom (z); return; }
     };
-    panel.zoomLabel.onClick = [this]
-    {
-        juce::PopupMenu m;
-        for (int i = 0; i < (int) std::size (zoomSteps); ++i)
-            m.addItem (i + 1, juce::String ((int) std::round (zoomSteps[i] * 100.0f)) + "%", true, std::abs (zoomSteps[i] - zoom) < 0.01f);
-        m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (&panel.zoomLabel),
-                         [safe = juce::Component::SafePointer<S6000AudioProcessorEditor> (this)] (int r)
-                         {
-                             if (safe != nullptr && r > 0) safe->setZoom (zoomSteps[r - 1]);
-                         });
-    };
+panel.zoomLabel.onClick = [this]
+{
+    juce::PopupMenu m;
+
+    for (int i = 0; i < (int) std::size (zoomSteps); ++i)
+        m.addItem (i + 1,
+                   juce::String ((int) std::round (zoomSteps[i] * 100.0f)) + "%",
+                   true,
+                   std::abs (zoomSteps[i] - zoom) < 0.01f);
+
+    auto* editor = this;
+
+    m.showMenuAsync (
+        juce::PopupMenu::Options().withTargetComponent (&panel.zoomLabel),
+        [safe = juce::Component::SafePointer<S6000AudioProcessorEditor> (editor)] (int r)
+        {
+            if (safe != nullptr && r > 0)
+                safe->setZoom (zoomSteps[r - 1]);
+        });
+};
 }
 
 void S6000AudioProcessorEditor::setZoom (float z)
