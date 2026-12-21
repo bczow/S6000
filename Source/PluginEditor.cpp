@@ -117,7 +117,7 @@ S6000Panel::S6000Panel (S6000AudioProcessor& p, PageManager& pm)
 
     addAndMakeVisible (dataWheel);
 
-    for (auto* s : { &mainVolume, &phonesLevel })
+    for (auto* s : { &mainVolume })
     {
         s->setSliderStyle (juce::Slider::RotaryHorizontalVerticalDrag);
         s->setTextBoxStyle (juce::Slider::NoTextBox, false, 0, 0);
@@ -128,9 +128,9 @@ S6000Panel::S6000Panel (S6000AudioProcessor& p, PageManager& pm)
         addAndMakeVisible (*s);
     }
     volAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.params, "mainVolume", mainVolume);
-    phonesAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.params, "phonesLevel", phonesLevel);
+    //phonesAttach = std::make_unique<juce::AudioProcessorValueTreeState::SliderAttachment> (proc.params, "phonesLevel", phonesLevel);
     mainVolume.setTooltip ("MAIN VOLUME (outputs 1/2)");
-    phonesLevel.setTooltip ("PHONES LEVEL (audition / preview level)");
+    //phonesLevel.setTooltip ("PHONES LEVEL (audition / preview level)");
 
     addAndMakeVisible (power);
     power.setTooltip ("POWER");
@@ -159,7 +159,7 @@ S6000Panel::S6000Panel (S6000AudioProcessor& p, PageManager& pm)
 S6000Panel::~S6000Panel()
 {
     mainVolume.setLookAndFeel (nullptr);
-    phonesLevel.setLookAndFeel (nullptr);
+    //phonesLevel.setLookAndFeel (nullptr);
 }
 
 void S6000Panel::resized()
@@ -185,7 +185,7 @@ void S6000Panel::resized()
     place (*jumpKey, userKey (4), 34, 18);
     place (dataWheel, layout::dataWheel, dataWheelRadius * 2 + 10, dataWheelRadius * 2 + 10);
     place (mainVolume, layout::mainVolume, 84, 84);
-    place (phonesLevel, layout::phonesLevel, 56, 56);
+    //place (phonesLevel, layout::phonesLevel, 56, 56);
     power.setBounds (powerButton);
     credit.setBounds (180, 604, 470, 28);
     webLink.setBounds (654, 604, 260, 28);
