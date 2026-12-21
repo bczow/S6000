@@ -1,0 +1,38 @@
+
+name: Build S6000 Windows x64
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout S6000
+        uses: actions/checkout@v4
+
+      - name: Checkout JUCE 8
+        uses: actions/checkout@v4
+        with:
+          repository: juce-framework/JUCE
+          ref: 8.0.6
+          path: JUCE
+          submodules: recursive
+
+      - name: Configure CMake
+        run: >
+          cmake -B build -A x64
+          -DJUCE_DIR="${{ github.workspace }}/JUCE"
+
+      - name: Build VST3
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload VST3
+        uses: actions/upload-artifact@v4
+        with:
+          name: S6000-Windows-x64-VST3
+          path: build/S6000_artefacts/Release/VST3/
