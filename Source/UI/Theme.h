@@ -113,7 +113,7 @@ namespace layout
     const juce::Point<int> rightInJack { 1120, 500 };
 
     // bottom strip
-    const juce::Rectangle<int> bottomStrip { 0, 596, 1200, 44 };
-    const juce::Rectangle<int> powerButton { 34, 603, 74, 30 };
+    const juce::Rectangle<int> bottomStrip { 0, 546, 1200, 44 };
+    const juce::Rectangle<int> powerButton { 34, 553, 74, 30 };
 }
 } // namespace s6k::ui
