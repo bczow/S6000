@@ -95,11 +95,11 @@ namespace layout
     // data wheel + cursor + keypad
     const juce::Point<int> dataWheel { 852, 112 };
     constexpr int dataWheelRadius = 60;
-    const juce::Point<int> cursorLeft { 940, 182 }, cursorRight { 1010, 182 };
-    const juce::Rectangle<int> keypadArea { 786, 206, 192, 150 };
-    inline juce::Point<int> keypadKey (int row, int col) { return { 818 + col * 63, 230 + row * 36 }; }
-    inline juce::Point<int> sideKey (int row) { return { 1010, 230 + row * 36 }; }    // WINDOW UNDO EXIT ENT/PLAY
-    inline juce::Point<int> userKey (int i) { return { 800 + i * 53, 392 }; }          // USER1..3 MARK JUMP
+    const juce::Point<int> cursorLeft { 940, 220 }, cursorRight { 1010, 220 };
+    const juce::Rectangle<int> keypadArea { 786, 244, 192, 150 };
+    inline juce::Point<int> keypadKey (int row, int col) { return { 818 + col * 63, 268 + row * 36 }; }
+    inline juce::Point<int> sideKey (int row) { return { 1010, 268 + row * 36 }; }    // WINDOW UNDO EXIT ENT/PLAY
+    inline juce::Point<int> userKey (int i) { return { 800 + i * 53, 430 }; }          // USER1..3 MARK JUMP
 
     // mode strip
     const juce::Rectangle<int> modeStrip { 136, 458, 530, 66 };
