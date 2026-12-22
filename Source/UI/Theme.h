@@ -79,13 +79,13 @@ namespace fonts
 namespace layout
 {
     // LCD (inside the bezel) - spans from the left soft keys to the right soft keys
-    const juce::Rectangle<int> bezel  { 104, 70, 592, 368 };
-    const juce::Rectangle<int> lcd    { 111, 96, 578, 330 };
+    const juce::Rectangle<int> bezel  { 84, 45, 592, 368 };
+    const juce::Rectangle<int> lcd    { 91, 71, 578, 330 };
 
     // soft keys
     constexpr int softKeyW = 36, softKeyH = 21;
-    constexpr int leftKeysX = 84, rightKeysX = 716;
-    constexpr float firstKeyY = 125.0f, keyPitch = 38.0f;
+    constexpr int leftKeysX = 64, rightKeysX = 696;
+    constexpr float firstKeyY = 100.0f, keyPitch = 38.0f;
     inline juce::Point<int> softKeyCentre (int index)   // 0..15 = F1..F16
     {
         const int row = index % 8;
@@ -93,20 +93,20 @@ namespace layout
     }
 
     // data wheel + cursor + keypad
-    const juce::Point<int> dataWheel { 852, 131 };
+    const juce::Point<int> dataWheel { 832, 106 };
     constexpr int dataWheelRadius = 60;
-    const juce::Point<int> cursorLeft { 940, 220 }, cursorRight { 1010, 220 };
-    const juce::Rectangle<int> keypadArea { 786, 244, 192, 150 };
-    inline juce::Point<int> keypadKey (int row, int col) { return { 818 + col * 63, 268 + row * 36 }; }
-    inline juce::Point<int> sideKey (int row) { return { 1010, 268 + row * 36 }; }    // WINDOW UNDO EXIT ENT/PLAY
-    inline juce::Point<int> userKey (int i) { return { 800 + i * 53, 430 }; }          // USER1..3 MARK JUMP
+    const juce::Point<int> cursorLeft { 920, 195 }, cursorRight { 990, 195 };
+    const juce::Rectangle<int> keypadArea { 766, 219, 192, 150 };
+    inline juce::Point<int> keypadKey (int row, int col) { return { 798 + col * 63, 243 + row * 36 }; }
+    inline juce::Point<int> sideKey (int row) { return { 990, 243 + row * 36 }; }    // WINDOW UNDO EXIT ENT/PLAY
+    inline juce::Point<int> userKey (int i) { return { 780 + i * 53, 405 }; }          // USER1..3 MARK JUMP
 
     // mode strip
-    const juce::Rectangle<int> modeStrip { 136, 458, 530, 66 };
-    inline juce::Point<int> modeKey (int i) { return { 194 + i * 59, 504 }; }
+    const juce::Rectangle<int> modeStrip { 116, 433, 530, 66 };
+    inline juce::Point<int> modeKey (int i) { return { 174 + i * 59, 479 }; }
 
     // right column
-    const juce::Point<int> mainVolume { 995, 109 };
+    const juce::Point<int> mainVolume { 975, 84 };
     const juce::Point<int> phonesLevel { 1120, 238 };
     const juce::Point<int> phonesJack { 1120, 322 };
     const juce::Point<int> leftInJack { 1120, 414 };
