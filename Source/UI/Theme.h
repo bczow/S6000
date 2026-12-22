@@ -106,7 +106,7 @@ namespace layout
     inline juce::Point<int> modeKey (int i) { return { 194 + i * 59, 504 }; }
 
     // right column
-    const juce::Point<int> mainVolume { 1120, 128 };
+    const juce::Point<int> mainVolume { 995, 128 };
     const juce::Point<int> phonesLevel { 1120, 238 };
     const juce::Point<int> phonesJack { 1120, 322 };
     const juce::Point<int> leftInJack { 1120, 414 };
