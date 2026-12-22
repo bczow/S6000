@@ -255,21 +255,21 @@ void ChassisBackground::paint (juce::Graphics& g)
     const auto full = getLocalBounds().toFloat();
 
     // rack + ears
-    g.fillAll (colours::rack);
-    for (float ex : { 0.0f, (float) baseWidth - 26.0f })
-    {
-        juce::Rectangle<float> ear (ex, 0, 26.0f, (float) bottomStrip.getY());
-        g.setColour (colours::chassisDark.brighter (0.15f));
-        g.fillRect (ear);
-        g.setColour (colours::chassisDark.darker (0.2f));
-        g.drawRect (ear, 1.0f);
-        for (float hy : { 70.0f, 520.0f })
-        {
-            juce::Rectangle<float> slot (ex + 7.0f, hy, 12.0f, 26.0f);
-            g.setColour (juce::Colour (0xff3a3833));
-            g.fillRoundedRectangle (slot, 6.0f);
-        }
-    }
+    //g.fillAll (colours::rack);
+    //for (float ex : { 0.0f, (float) baseWidth - 26.0f })
+    //{
+    //    juce::Rectangle<float> ear (ex, 0, 26.0f, (float) bottomStrip.getY());
+    //    g.setColour (colours::chassisDark.brighter (0.15f));
+    //    g.fillRect (ear);
+    //    g.setColour (colours::chassisDark.darker (0.2f));
+    //    g.drawRect (ear, 1.0f);
+    //    for (float hy : { 70.0f, 520.0f })
+    //    {
+    //        juce::Rectangle<float> slot (ex + 7.0f, hy, 12.0f, 26.0f);
+    //        g.setColour (juce::Colour (0xff3a3833));
+    //        g.fillRoundedRectangle (slot, 6.0f);
+    //    }
+    //}
 
     // main body
     juce::Rectangle<float> body (26.0f, 8.0f, (float) baseWidth - 52.0f, (float) bottomStrip.getY() - 12.0f);
@@ -291,14 +291,14 @@ void ChassisBackground::paint (juce::Graphics& g)
     g.setColour (juce::Colours::white.withAlpha (0.5f));
     g.drawRoundedRectangle (panel.reduced (2.0f), 26.0f, 1.0f);
     // side lugs
-    for (float lx : { panel.getX() - 6.0f, panel.getRight() - 6.0f })
-        for (float ly : { 60.0f, 340.0f })
-        {
-            g.setColour (colours::panel.darker (0.08f));
-            g.fillRoundedRectangle (lx, ly, 12.0f, 46.0f, 5.0f);
-            g.setColour (colours::panelEdge);
-            g.drawRoundedRectangle (lx, ly, 12.0f, 46.0f, 5.0f, 1.0f);
-        }
+    //for (float lx : { panel.getX() - 6.0f, panel.getRight() - 6.0f })
+    //    for (float ly : { 60.0f, 340.0f })
+    //    {
+    //        g.setColour (colours::panel.darker (0.08f));
+    //        g.fillRoundedRectangle (lx, ly, 12.0f, 46.0f, 5.0f);
+    //        g.setColour (colours::panelEdge);
+    //        g.drawRoundedRectangle (lx, ly, 12.0f, 46.0f, 5.0f, 1.0f);
+    //    }
 
     // bezel
     const auto bz = bezel.toFloat();
