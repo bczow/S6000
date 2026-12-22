@@ -135,7 +135,7 @@ S6000Panel::S6000Panel (S6000AudioProcessor& p, PageManager& pm)
     addAndMakeVisible (power);
     power.setTooltip ("POWER");
 
-    credit.setText (juce::String (juce::CharPointer_UTF8 ("S6000  \xe2\x80\xa2  OS VER. 2.14  \xe2\x80\xa2  creador \xc2\xa9 dominkHop")), juce::dontSendNotification);
+    credit.setText (juce::String (juce::CharPointer_UTF8 ("S6000  \xe2\x80\xa2  OS VER. 2.14  \xe2\x80\xa2  \xc2\xa9 dominkHop")), juce::dontSendNotification);
     credit.setFont (fonts::panel (11.0f, true));
     credit.setColour (juce::Label::textColourId, colours::label);
     credit.setJustificationType (juce::Justification::centredRight);
