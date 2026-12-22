@@ -9,8 +9,8 @@
 
 namespace s6k::ui
 {
-constexpr int baseWidth  = 1200;
-constexpr int baseHeight = 640;
+constexpr int baseWidth  = 1080;
+constexpr int baseHeight = 590;
 
 namespace colours
 {
