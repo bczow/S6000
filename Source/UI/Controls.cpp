@@ -272,7 +272,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     //}
 
     // main body
-    juce::Rectangle<float> body (0.0f, 0.0f, (float) baseWidth - 52.0f, (float) bottomStrip.getY() - 12.0f);
+    juce::Rectangle<float> body (0.0f, 0.0f, (float) baseWidth - 0.0f, (float) bottomStrip.getY() - 0.0f);
     juce::ColourGradient bodyGrad (colours::chassisLite, 0, body.getY(), colours::chassis.darker (0.05f), 0, body.getBottom(), false);
     g.setGradientFill (bodyGrad);
     g.fillRoundedRectangle (body, 6.0f);
