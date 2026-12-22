@@ -275,21 +275,21 @@ void ChassisBackground::paint (juce::Graphics& g)
     juce::Rectangle<float> body (0.0f, 0.0f, (float) baseWidth - 0.0f, (float) bottomStrip.getY() - 0.0f);
     juce::ColourGradient bodyGrad (colours::chassisLite, 0, body.getY(), colours::chassis.darker (0.05f), 0, body.getBottom(), false);
     g.setGradientFill (bodyGrad);
-    g.fillRoundedRectangle (body, 6.0f);
+    g.fillRect (body);
     g.setColour (colours::chassisDark);
-    g.drawRoundedRectangle (body, 6.0f, 1.2f);
+    g.drawRect (body, 1.2f);
 
     // removable panel
     juce::Rectangle<float> panel (7.0f, 3.0f, 1026.0f, 552.0f);
     g.setColour (juce::Colours::black.withAlpha (0.18f));
-    g.fillRoundedRectangle (panel.translated (0, 3.0f), 28.0f);
+    g.fillRect (panel.translated (0, 3.0f));
     juce::ColourGradient pg (colours::panel.brighter (0.06f), 0, panel.getY(), colours::panel.darker (0.06f), 0, panel.getBottom(), false);
     g.setGradientFill (pg);
-    g.fillRoundedRectangle (panel, 28.0f);
+    g.fillRect (panel);
     g.setColour (colours::panelEdge);
-    g.drawRoundedRectangle (panel, 28.0f, 1.5f);
+    g.drawRect (panel, 1.5f);
     g.setColour (juce::Colours::white.withAlpha (0.5f));
-    g.drawRoundedRectangle (panel.reduced (2.0f), 26.0f, 1.0f);
+    g.drawRect (panel.reduced (2.0f), 1.0f);
     // side lugs
     //for (float lx : { panel.getX() - 6.0f, panel.getRight() - 6.0f })
     //    for (float ly : { 60.0f, 340.0f })
