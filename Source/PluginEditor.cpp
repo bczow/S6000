@@ -189,9 +189,9 @@ void S6000Panel::resized()
     power.setBounds (powerButton);
     credit.setBounds (180, 604, 470, 28);
     webLink.setBounds (654, 604, 260, 28);
-    zoomOut.setBounds (1040, 607, 26, 22);
-    zoomLabel.setBounds (1068, 607, 58, 22);
-    zoomIn.setBounds (1128, 607, 26, 22);
+    zoomOut.setBounds (920, 607, 26, 22);
+    zoomLabel.setBounds (948, 607, 58, 22);
+    zoomIn.setBounds (1008, 607, 26, 22);
 }
 
 //==============================================================================
