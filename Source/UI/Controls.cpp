@@ -366,10 +366,10 @@ void ChassisBackground::paint (juce::Graphics& g)
 
     // user keys
     g.setColour (juce::Colour (0xff6e6b64));
-    g.fillRect (786.0f, 362.0f, 140.0f, 9.0f);
+    g.fillRect (786.0f, 400.0f, 140.0f, 9.0f);
     g.setColour (juce::Colour (0xffe8e2d2));
     g.setFont (fonts::panel (8.5f, true));
-    g.drawText ("USER KEYS", 786, 362, 140, 9, juce::Justification::centred);
+    g.drawText ("USER KEYS", 786, 400, 140, 9, juce::Justification::centred);
     static const char* uk[] = { "1", "2", "3", "MARK", "JUMP" };
     for (int i = 0; i < 5; ++i)
     {
