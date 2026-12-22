@@ -102,8 +102,8 @@ namespace layout
     inline juce::Point<int> userKey (int i) { return { 800 + i * 53, 392 }; }          // USER1..3 MARK JUMP
 
     // mode strip
-    const juce::Rectangle<int> modeStrip { 136, 488, 530, 66 };
-    inline juce::Point<int> modeKey (int i) { return { 194 + i * 59, 534 }; }
+    const juce::Rectangle<int> modeStrip { 136, 458, 530, 66 };
+    inline juce::Point<int> modeKey (int i) { return { 194 + i * 59, 504 }; }
 
     // right column
     const juce::Point<int> mainVolume { 1120, 128 };
