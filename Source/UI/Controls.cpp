@@ -280,7 +280,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     g.drawRoundedRectangle (body, 6.0f, 1.2f);
 
     // removable panel
-    juce::Rectangle<float> panel (27.0f, 28.0f, 1026.0f, 552.0f);
+    juce::Rectangle<float> panel (7.0f, 3.0f, 1026.0f, 552.0f);
     g.setColour (juce::Colours::black.withAlpha (0.18f));
     g.fillRoundedRectangle (panel.translated (0, 3.0f), 28.0f);
     juce::ColourGradient pg (colours::panel.brighter (0.06f), 0, panel.getY(), colours::panel.darker (0.06f), 0, panel.getBottom(), false);
@@ -324,7 +324,7 @@ void ChassisBackground::paint (juce::Graphics& g)
 
     // model name in the centre of the chassis, above the display
     {
-        const float cx = (float) baseWidth * 0.5f, cy = 50.0f;
+        const float cx = (float) baseWidth * 0.5f - 20.0f, cy = 25.0f;
         g.setColour (colours::label);
         g.setFont (fonts::panel (11.0f, true));
         g.drawText ("MIDI STEREO DIGITAL SAMPLER", (int) cx - 250, (int) cy - 9, 230, 18, juce::Justification::centredRight);
@@ -366,10 +366,10 @@ void ChassisBackground::paint (juce::Graphics& g)
 
     // user keys
     g.setColour (juce::Colour (0xff6e6b64));
-    g.fillRect (786.0f, 400.0f, 140.0f, 9.0f);
+    g.fillRect (766.0f, 375.0f, 140.0f, 9.0f);
     g.setColour (juce::Colour (0xffe8e2d2));
     g.setFont (fonts::panel (8.5f, true));
-    g.drawText ("USER KEYS", 786, 400, 140, 9, juce::Justification::centred);
+    g.drawText ("USER KEYS", 766, 375, 140, 9, juce::Justification::centred);
     static const char* uk[] = { "1", "2", "3", "MARK", "JUMP" };
     for (int i = 0; i < 5; ++i)
     {
