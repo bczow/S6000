@@ -140,6 +140,7 @@ S6000Panel::S6000Panel (S6000AudioProcessor& p, PageManager& pm)
     credit.setColour (juce::Label::textColourId, colours::label);
     credit.setJustificationType (juce::Justification::centredRight);
     addAndMakeVisible (credit);
+    credit.setInterceptsMouseClicks (false, false);
     webLink.setFont (fonts::panel (11.0f, true), false, juce::Justification::centredLeft);
     webLink.setColour (juce::HyperlinkButton::textColourId, colours::akaiRed);
     addAndMakeVisible (webLink);
