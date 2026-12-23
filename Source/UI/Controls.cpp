@@ -343,7 +343,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     //drawPanelLabel (g, "CONTRAST", { 985, 74 }, 8.0f);
     //g.setColour (juce::Colour (0xff2b2a27));
     //g.fillRoundedRectangle (978.0f, 40.0f, 14.0f, 8.0f, 3.0f);
-    drawPanelLabel (g, juce::String (juce::CharPointer_UTF8 ("\xe2\x97\x80  CURSOR  \xe2\x96\xb6")), { (cursorLeft.x + cursorRight.x) / 2, cursorLeft.y - 20 }, 12.0f);
+    drawPanelLabel (g, juce::String (juce::CharPointer_UTF8 ("\xe2\x97\x80  CURSOR  \xe2\x96\xb6")), { (cursorLeft.x + cursorRight.x) / 2, cursorLeft.y - 18 }, 12.0f);
 
     // keypad
     g.setColour (colours::keypadBg);
@@ -409,7 +409,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     //g.drawText ("professional", 896, 512, 140, 30, juce::Justification::centredLeft);
 
     // right column
-    drawPanelLabel (g, "MAIN VOLUME", { mainVolume.x, mainVolume.y - 56 }, 12.0f);
+    drawPanelLabel (g, "MAIN VOLUME", { mainVolume.x, mainVolume.y - 53 }, 12.0f);
     drawPanelLabel (g, "MIN", { mainVolume.x - 30, mainVolume.y + 44 }, 10.0f);
     drawPanelLabel (g, "MAX", { mainVolume.x + 30, mainVolume.y + 44 }, 10.0f);
     //drawPanelLabel (g, "PHONES LEVEL", { phonesLevel.x, phonesLevel.y - 40 }, 9.0f);
