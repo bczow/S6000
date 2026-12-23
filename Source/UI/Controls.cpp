@@ -280,7 +280,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     g.drawRect (body, 1.2f);
 
     // removable panel
-    juce::Rectangle<float> panel (7.0f, 3.0f, 1026.0f, 552.0f);
+    juce::Rectangle<float> panel (0.0f, 0.0f, 1040.0f, 520.0f);
     g.setColour (juce::Colours::black.withAlpha (0.18f));
     g.fillRect (panel.translated (0, 3.0f));
     juce::ColourGradient pg (colours::panel.brighter (0.06f), 0, panel.getY(), colours::panel.darker (0.06f), 0, panel.getBottom(), false);
