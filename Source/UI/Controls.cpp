@@ -431,7 +431,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     g.drawLine (0, bs.getY(), full.getRight(), bs.getY(), 1.0f);
     g.setColour (colours::label);
     g.setFont (fonts::panel (12.0f, true));
-    g.drawText ("POWER", powerButton.getRight() - 58, powerButton.getY(), - 26, 60, powerButton.getHeight(), juce::Justification::centredLeft);
+    g.drawText ("POWER", powerButton.getRight() - 58, powerButton.getY() - 26, 60, powerButton.getHeight(), juce::Justification::centredLeft);
 }
 
 } // namespace s6k::ui
