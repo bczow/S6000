@@ -324,7 +324,7 @@ void ChassisBackground::paint (juce::Graphics& g)
 
     // model name in the centre of the chassis, above the display
     {
-        const float cx = (float) baseWidth * 0.5f - 20.0f, cy = 25.0f;
+        const float cx = (float) baseWidth * 0.5f, cy = 25.0f;
         g.setColour (colours::label);
         g.setFont (fonts::panel (11.0f, true));
         g.drawText ("MIDI STEREO DIGITAL SAMPLER", (int) cx - 250, (int) cy - 9, 230, 18, juce::Justification::centredRight);
