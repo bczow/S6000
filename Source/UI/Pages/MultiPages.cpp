@@ -52,7 +52,16 @@ public:
             ctx.editPartMode = true;
             ctx.pages->show (PageId::ProgMain);
         });
-        k[8] = button (selected == 0 ? "MULTI TOOLS" : "PART TOOLS", [this] { selected == 0 ? multiTools() : partTools(); });
+        const bool multiToolsSelected = (selected == 0);
+
+k[8] = button (multiToolsSelected ? "MULTI TOOLS" : "PART TOOLS",
+               [this, multiToolsSelected]
+               {
+                   if (multiToolsSelected)
+                       multiTools();
+                   else
+                       partTools();
+               });
 
         auto partRef = [this] { return ctx.part(); };
         auto intRef = [partRef] (int fmt::PartData::* m) { return [partRef, m]() -> int* { auto* p = partRef(); return p ? &(p->*m) : nullptr; }; };
