@@ -86,11 +86,20 @@ void OledDisplay::mouseUp (const juce::MouseEvent& e)
 void OledDisplay::mouseWheelMove (const juce::MouseEvent& e, const juce::MouseWheelDetails& w)
 {
     wheelAccum += (w.isReversed ? -w.deltaY : w.deltaY) * 8.0f;
+
     const int steps = (int) wheelAccum;
+
     if (steps != 0)
     {
         wheelAccum -= (float) steps;
-        if (! pages.mouseWheel (e.position, steps)) pages.wheel (steps);
+
+        const int direction =
+            isReverseListNavigation (pages.top()) ? -1 : 1;
+
+        const int adjustedSteps = steps * direction;
+
+        if (! pages.mouseWheel (e.position, adjustedSteps))
+            pages.wheel (adjustedSteps);
     }
 }
 
