@@ -447,10 +447,32 @@ bool S6000AudioProcessorEditor::keyPressed (const juce::KeyPress& key)
         if (! enterHeld) { enterHeld = true; pages.enterPlay (true); }
         return true;
     }
-    if (code == juce::KeyPress::upKey)   { pages.wheel (mods.isShiftDown() ? 10 : 1); return true; }
-    if (code == juce::KeyPress::downKey) { pages.wheel (mods.isShiftDown() ? -10 : -1); return true; }
-    if (code == juce::KeyPress::pageUpKey)   { pages.wheel (10); return true; }
-    if (code == juce::KeyPress::pageDownKey) { pages.wheel (-10); return true; }
+    const int navigationDirection =
+    isReverseListNavigation (pages.top()) ? -1 : 1;
+
+if (code == juce::KeyPress::upKey)
+{
+    pages.wheel (navigationDirection * (mods.isShiftDown() ? 10 : 1));
+    return true;
+}
+
+if (code == juce::KeyPress::downKey)
+{
+    pages.wheel (navigationDirection * (mods.isShiftDown() ? -10 : -1));
+    return true;
+}
+
+if (code == juce::KeyPress::pageUpKey)
+{
+    pages.wheel (navigationDirection * 10);
+    return true;
+}
+
+if (code == juce::KeyPress::pageDownKey)
+{
+    pages.wheel (navigationDirection * -10);
+    return true;
+}
     if (code == juce::KeyPress::leftKey)  { pages.cursor (-1); return true; }
     if (code == juce::KeyPress::rightKey) { pages.cursor (1); return true; }
     if (code == juce::KeyPress::tabKey)   { pages.window(); return true; }
