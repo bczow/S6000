@@ -403,7 +403,7 @@ void SamplerEngine::startVoice (Voice& v, Program* p, int k, int z, Sample* s, c
                 + (float) kg.semi + (float) kg.fine * 0.01f
                 + (float) zone.semi + (float) zone.fine * 0.01f
                 + (float) d.semi + (float) d.fine * 0.01f
-                + (float) part.semi + (float) part.fine * 0.01f
+                + (float) (zone.keyTrack ? 0 : part.semi) + (float) part.fine * 0.01f
                 + (float) s->semitone + (float) s->cents * 0.01f
                 + (float) settings.semitoneTune.load() + (float) settings.fineTune.load() * 0.01f
                 + tuningOffsetCents (d.tuneTemplate, d.key, note % 12, d.userTune) * 0.01f;
