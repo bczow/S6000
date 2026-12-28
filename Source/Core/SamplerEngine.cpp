@@ -243,7 +243,11 @@ void SamplerEngine::noteOff (int ch, int note, int vel)
     note = juce::jlimit (0, 127, note + settings.transpose.load());
     for (auto& v : voices)
     {
-        if (! v.active || v.released || v.channel != ch || v.note != note) continue;
+        if (! v.active || v.released || v.channel != ch) continue;
+
+        const int expectedNote = juce::jlimit (0, 127, note + v.part.semi);
+
+        if (v.note != expectedNote) continue;        
         v.offVelocity = vel;
         if (sustainPedal[ch]) { v.sustained = true; continue; }
         v.released = true;
