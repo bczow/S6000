@@ -15,6 +15,18 @@ using namespace s6k;
 using namespace s6k::ui;
 
 static const float zoomSteps[] = { 0.5f, 0.6f, 0.7f, 0.75f, 0.8f, 0.9f, 1.0f, 1.1f, 1.25f, 1.4f, 1.5f, 1.75f, 2.0f };
+static bool isReverseListNavigation (const Page* page)
+{
+    if (page == nullptr) return false;
+
+    return page->id == PageId::Load
+        || page->id == PageId::DiskList
+        || page->id == PageId::MultiList
+        || page->id == PageId::ProgramList
+        || page->id == PageId::SampleList
+        || page->id == PageId::Save
+        || page->id == PageId::UtilDisk;
+}
 
 //==============================================================================
 void OledDisplay::paint (juce::Graphics& g)
