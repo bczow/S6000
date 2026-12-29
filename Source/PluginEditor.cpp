@@ -159,13 +159,13 @@ S6000Panel::S6000Panel (S6000AudioProcessor& p, PageManager& pm)
     credit.setText (juce::String (juce::CharPointer_UTF8 ("S6000  \xe2\x80\xa2  OS VER. 2.14")), juce::dontSendNotification);
     credit.setFont (fonts::panel (11.0f, true));
     credit.setColour (juce::Label::textColourId, colours::label);
-    credit.setJustificationType (juce::Justification::centredRight);
+    credit.setJustificationType (juce::Justification::centredLeft);
     addAndMakeVisible (credit);
     credit.setInterceptsMouseClicks (false, false);
     credit2.setText (juce::String (juce::CharPointer_UTF8 ("\xc2\xa9 dominkHop")), juce::dontSendNotification);
     credit2.setFont (fonts::panel (11.0f, true));
     credit2.setColour (juce::Label::textColourId, colours::label);
-    credit2.setJustificationType (juce::Justification::centredRight);
+    credit2.setJustificationType (juce::Justification::centredLeft);
     addAndMakeVisible (credit2);
     credit2.setInterceptsMouseClicks (false, false);
     webLink.setFont (fonts::panel (11.0f, true), false, juce::Justification::centredLeft);
