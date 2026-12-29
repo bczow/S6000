@@ -95,18 +95,18 @@ namespace layout
     // data wheel + cursor + keypad
     const juce::Point<int> dataWheel { 817, 96 };
     constexpr int dataWheelRadius = 60;
-    const juce::Point<int> cursorLeft { 920, 195 }, cursorRight { 990, 195 };
-    const juce::Rectangle<int> keypadArea { 766, 219, 192, 150 };
-    inline juce::Point<int> keypadKey (int row, int col) { return { 798 + col * 63, 243 + row * 36 }; }
-    inline juce::Point<int> sideKey (int row) { return { 990, 243 + row * 36 }; }    // WINDOW UNDO EXIT ENT/PLAY
-    inline juce::Point<int> userKey (int i) { return { 780 + i * 53, 405 }; }          // USER1..3 MARK JUMP
+    const juce::Point<int> cursorLeft { 890, 185 }, cursorRight { 960, 185 };
+    const juce::Rectangle<int> keypadArea { 736, 209, 192, 150 };
+    inline juce::Point<int> keypadKey (int row, int col) { return { 768 + col * 63, 233 + row * 36 }; }
+    inline juce::Point<int> sideKey (int row) { return { 960, 233 + row * 36 }; }    // WINDOW UNDO EXIT ENT/PLAY
+    inline juce::Point<int> userKey (int i) { return { 750 + i * 53, 395 }; }          // USER1..3 MARK JUMP
 
     // mode strip
     const juce::Rectangle<int> modeStrip { 116, 433, 530, 66 };
     inline juce::Point<int> modeKey (int i) { return { 174 + i * 59, 479 }; }
 
     // right column
-    const juce::Point<int> mainVolume { 975, 84 };
+    const juce::Point<int> mainVolume { 945, 74 };
     const juce::Point<int> phonesLevel { 1120, 238 };
     const juce::Point<int> phonesJack { 1120, 322 };
     const juce::Point<int> leftInJack { 1120, 414 };
