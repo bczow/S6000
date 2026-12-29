@@ -93,7 +93,7 @@ namespace layout
     }
 
     // data wheel + cursor + keypad
-    const juce::Point<int> dataWheel { 832, 106 };
+    const juce::Point<int> dataWheel { 817, 96 };
     constexpr int dataWheelRadius = 60;
     const juce::Point<int> cursorLeft { 920, 195 }, cursorRight { 990, 195 };
     const juce::Rectangle<int> keypadArea { 766, 219, 192, 150 };
