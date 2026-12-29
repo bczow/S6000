@@ -114,6 +114,6 @@ namespace layout
 
     // bottom strip
     const juce::Rectangle<int> bottomStrip { 0, 500, 1200, 44 };
-    const juce::Rectangle<int> powerButton { 21, 470, 74, 30 };
+    const juce::Rectangle<int> powerButton { 16, 457, 74, 30 };
 }
 } // namespace s6k::ui
