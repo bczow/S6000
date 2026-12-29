@@ -64,6 +64,7 @@ public:
     juce::Slider mainVolume;
     s6k::ui::PowerButton power;
     juce::Label credit;
+    juce::Label credit2;
     juce::HyperlinkButton webLink { "github.com/jomd7777/S6000", juce::URL ("https://github.com/jomd7777/S6000") };
     juce::TextButton zoomOut { "-" }, zoomIn { "+" }, zoomLabel { "100%" };
 
