@@ -215,9 +215,9 @@ void S6000Panel::resized()
     place (mainVolume, layout::mainVolume, 84, 84);
     //place (phonesLevel, layout::phonesLevel, 56, 56);
     power.setBounds (powerButton);
-    credit.setBounds (417, 457, 470, 28);
-    credit2.setBounds (417, 469, 470, 28);
-    webLink.setBounds (675, 481, 260, 28);
+    credit.setBounds (394, 444, 470, 28);
+    credit2.setBounds (394, 456, 470, 28);
+    webLink.setBounds (652, 468, 260, 28);
     zoomOut.setBounds (869, 464, 26, 22);
     zoomLabel.setBounds (897, 464, 58, 22);
     zoomIn.setBounds (957, 464, 26, 22);
