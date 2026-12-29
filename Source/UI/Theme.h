@@ -79,13 +79,13 @@ namespace fonts
 namespace layout
 {
     // LCD (inside the bezel) - spans from the left soft keys to the right soft keys
-    const juce::Rectangle<int> bezel  { 84, 45, 592, 368 };
-    const juce::Rectangle<int> lcd    { 91, 71, 578, 330 };
+    const juce::Rectangle<int> bezel  { 74, 35, 592, 368 };
+    const juce::Rectangle<int> lcd    { 81, 61, 578, 330 };
 
     // soft keys
     constexpr int softKeyW = 36, softKeyH = 21;
-    constexpr int leftKeysX = 64, rightKeysX = 696;
-    constexpr float firstKeyY = 100.0f, keyPitch = 38.0f;
+    constexpr int leftKeysX = 54, rightKeysX = 686;
+    constexpr float firstKeyY = 90.0f, keyPitch = 38.0f;
     inline juce::Point<int> softKeyCentre (int index)   // 0..15 = F1..F16
     {
         const int row = index % 8;
