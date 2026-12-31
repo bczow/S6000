@@ -215,12 +215,12 @@ void S6000Panel::resized()
     place (mainVolume, layout::mainVolume, 84, 84);
     //place (phonesLevel, layout::phonesLevel, 56, 56);
     power.setBounds (powerButton);
-    credit.setBounds (648, 444, 470, 28);
-    credit2.setBounds (648, 456, 470, 28);
-    webLink.setBounds (652, 468, 260, 28);
-    zoomOut.setBounds (869, 464, 26, 22);
-    zoomLabel.setBounds (897, 464, 58, 22);
-    zoomIn.setBounds (957, 464, 26, 22);
+    credit.setBounds (648, 443, 470, 28);
+    credit2.setBounds (648, 455, 470, 28);
+    webLink.setBounds (652, 467, 260, 28);
+    zoomOut.setBounds (869, 463, 26, 22);
+    zoomLabel.setBounds (897, 463, 58, 22);
+    zoomIn.setBounds (957, 463, 26, 22);
 }
 
 //==============================================================================
