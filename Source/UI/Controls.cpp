@@ -303,7 +303,7 @@ void ChassisBackground::paint (juce::Graphics& g)
     // bezel
     const auto bz = bezel.toFloat();
     g.setColour (juce::Colours::black.withAlpha (0.35f));
-    g.fillRoundedRectangle (bz.translated (0, 4.0f), 14.0f);
+    g.fillRoundedRectangle (bz.translated (0, 3.0f), 14.0f);
     juce::ColourGradient bg (colours::bezelEdge, 0, bz.getY(), colours::bezel, 0, bz.getBottom(), false);
     g.setGradientFill (bg);
     g.fillRoundedRectangle (bz, 14.0f);
